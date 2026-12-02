@@ -18,6 +18,11 @@ API_AVAILABLE(ios(11.0))
     config.allowsInlineMediaPlayback = YES;
     [config.userContentController
               addScriptMessageHandler:self name:@"visitIosView"];
+    WKUserScript *manualSyncCapabilityScript = [[WKUserScript alloc]
+        initWithSource:@"window.VisitIosCapabilities = window.VisitIosCapabilities || {}; window.VisitIosCapabilities.initializeManualSync = true;"
+        injectionTime:WKUserScriptInjectionTimeAtDocumentStart
+        forMainFrameOnly:YES];
+    [config.userContentController addUserScript:manualSyncCapabilityScript];
     self = [super initWithFrame:CGRectZero configuration:config];
     self.navigationDelegate = self;
     if (@available(iOS 16.4, *)) {

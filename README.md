@@ -283,6 +283,21 @@ The PWA can trigger a manual HealthKit steps/calories sync for a selected date r
 
 The bridge accepts **both** a JavaScript object and a `JSON.stringify` string for the message body.
 
+### Web (PWA) — check manual-sync support
+
+The iOS SDK exposes `window.VisitIosCapabilities.initializeManualSync` before the page scripts run. Use it with the Android bridge check to show the manual-sync option only when the native app supports it.
+
+```javascript
+const supportsManualSync =
+  (typeof window.Android !== 'undefined' &&
+    typeof window.Android.initializeManualSync === 'function') ||
+  window.VisitIosCapabilities?.initializeManualSync === true;
+
+if (supportsManualSync) {
+  // Show the manual-sync option
+}
+```
+
 ### Web (PWA) — start manual sync
 
 Post a message to `visitIosView` with `method` or `action` set to `initializeManualSync`, plus `startDate` and `endDate` in `yyyy-MM-dd` format.
